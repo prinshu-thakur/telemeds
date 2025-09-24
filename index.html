@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4CAF50">
+    <title>Nabha Telemedicine - Rural Healthcare Access</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">🏥 <span data-translate="app-title">Nabha Telemedicine</span></div>
+            <div class="lang-selector">
+                <button class="lang-btn active" onclick="changeLanguage('en')">English</button>
+                <button class="lang-btn" onclick="changeLanguage('hi')">हिंदी</button>
+                <button class="lang-btn" onclick="changeLanguage('pa')">ਪੰਜਾਬੀ</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content">
+            <button class="nav-btn active" onclick="showPage('home')" data-translate="nav-home">Home</button>
+            <button class="nav-btn" onclick="showPage('consultation')" data-translate="nav-consultation">Video Consultation</button>
+            <button class="nav-btn" onclick="showPage('records')" data-translate="nav-records">Health Records</button>
+            <button class="nav-btn" onclick="showPage('medicines')" data-translate="nav-medicines">Medicine Finder</button>
+            <button class="nav-btn" onclick="showPage('symptoms')" data-translate="nav-symptoms">Symptom Checker</button>
+            <button class="nav-btn" onclick="showPage('appointments')" data-translate="nav-appointments">My Appointments</button>
+            <button class="nav-btn" onclick="showPage('ai-bot')" data-translate="nav-ai-bot">AI Assistant</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="home" class="page active">
+            <div class="card">
+                <h1 data-translate="welcome">Welcome to Nabha Rural Telemedicine</h1>
+                <p data-translate="welcome-desc">Connecting rural communities with quality healthcare</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card" onclick="showPage('consultation')"><div class="feature-icon">📹</div><h3 data-translate="feature-video">Video Consultation</h3><p data-translate="feature-video-desc">Connect with doctors instantly</p></div>
+                <div class="feature-card" onclick="showPage('records')"><div class="feature-icon">📋</div><h3 data-translate="feature-records">Health Records</h3><p data-translate="feature-records-desc">Access your medical history offline</p></div>
+                <div class="feature-card" onclick="showPage('medicines')"><div class="feature-icon">💊</div><h3 data-translate="feature-medicines">Medicine Availability</h3><p data-translate="feature-medicines-desc">Check medicine stock nearby</p></div>
+                <div class="feature-card" onclick="showPage('symptoms')"><div class="feature-icon">🩺</div><h3 data-translate="feature-symptoms">Symptom Checker</h3><p data-translate="feature-symptoms-desc">AI-powered health assessment</p></div>
+            </div>
+            <div class="card">
+                <h2 data-translate="stats-title">Service Statistics</h2>
+                <ul>
+                    <li data-translate="stat1">Serving 173 villages around Nabha</li>
+                    <li data-translate="stat2">11 doctors available for consultation</li>
+                    <li data-translate="stat3">24/7 emergency support</li>
+                    <li data-translate="stat4">Works offline - no internet required for records</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="consultation" class="page"><div class="card"><h2 data-translate="consultation-title">Video Consultation</h2><p>This is a demonstration. In a real app, this would connect to a doctor.</p></div></div>
+        <div id="records" class="page"><div class="card"><h2 data-translate="records-title">Health Records</h2><div id="recordsList" style="margin-top: 20px;"></div></div></div>
+        <div id="medicines" class="page"><div class="card"><h2 data-translate="medicine-title">Medicine Availability</h2><div class="form-group"><label data-translate="search-medicine">Search Medicine:</label><input type="text" id="medicineSearch" placeholder="Enter medicine name..." onkeyup="searchMedicine()"></div><div id="medicineResults" class="medicine-list"></div></div></div>
+        <div id="symptoms" class="page"><div class="card symptom-checker"><h2 data-translate="symptom-title">Symptom Checker</h2><p data-translate="symptom-desc">Select your symptoms below:</p><div class="symptom-tags"><div class="symptom-tag" onclick="toggleSymptom(this)">Fever</div><div class="symptom-tag" onclick="toggleSymptom(this)">Cough</div><div class="symptom-tag" onclick="toggleSymptom(this)">Headache</div></div><button class="btn" onclick="checkSymptoms()" data-translate="check-symptoms">Check Symptoms</button><div id="symptomResults" style="margin-top: 20px;"></div></div></div>
+        <div id="appointments" class="page"><div class="card"><h2 data-translate="appointments-title">My Appointments</h2><div id="appointmentsList" class="appointments-list"></div></div></div>
+        
+        <div id="ai-bot" class="page">
+            <div class="card">
+                <h2 data-translate="ai-title">AI Health Assistant</h2>
+                <div id="chatWindow" class="chat-window"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Type your symptom here..." onkeyup="handleKeypress(event)">
+                    <button id="sendBtn" onclick="sendTextMessage()">Send</button>
+                </div>
+                <div id="chatStatus" class="chat-status" data-translate="ai-status-start">Press "Start Voice" or type a message to begin.</div>
+                <div class="controls">
+                    <button id="startChatBtn" class="btn" onclick="startChat()" data-translate="ai-start-btn">Start Voice</button>
+                    <button id="printPrescriptionBtn" class="btn" style="display:none;" onclick="printPrescription()" data-translate="ai-print-btn">Print Prescription</button>
+                </div>
+            </div>
+            <div id="prescriptionToPrint" style="display:none;">
+                <h3>Preliminary Prescription</h3>
+                <p><strong>Patient ID:</strong> <span id="pId"></span></p>
+                <p><strong>Date:</strong> <span id="pDate"></span></p><hr>
+                <p><strong>Symptoms Reported:</strong></p>
+                <p id="pSymptoms"></p>
+                <p><strong>AI Preliminary Advice:</strong></p>
+                <p id="pAdvice"></p><hr>
+                <p><strong>IMPORTANT:</strong> This is not a final prescription. A mandatory appointment with a human doctor has been booked for you.</p>
+                <p><strong>Appointment Details:</strong></p>
+                <p id="pAppointment"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="connectionStatus" class="offline-indicator online">
+        <span data-translate="status-online">Online</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
